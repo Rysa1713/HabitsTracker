@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Life Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Cover -->
+  <header class="cover">
+    <img
+      src="Cats.jpg"
+      alt="Cover image"
+      class="cover-img"
+      onerror="this.remove();document.querySelector('.cover').classList.add('cover-fallback')"
+    />
+  </header>
+
+  <main class="page">
+    <!-- Header / Title -->
+    <section class="hero">
+      <div class="page-icon" title="Page icon">
+        <img
+          src="icon.jpg"
+          alt="Icon"
+          class="icon-img"
+          onerror="this.remove();document.querySelector('.icon-fallback').style.display='grid'"
+        />
+        <div class="icon-fallback">🐾</div>
+      </div>
+
+      <h1 class="title">Habits</h1>
+
+      <div class="quote">
+        <span class="quote-bar"></span>
+        <span class="quote-text" contenteditable="true" data-key="quote">
+          <i>Nothing changes if nothing changes.</i>
+        </span>
+      </div>
+    </section>
+
+    <!-- Main grid -->
+    <section class="grid">
+      <!-- LEFT COLUMN -->
+      <div class="col left">
+        <!-- Pomodoro -->
+        <div class="block">
+          <div class="label mint">
+            <span class="script small">Pomodoro 🍅</span>
+          </div>
+
+          <div class="pomo-card">
+            <div class="pomo-time" id="pomoTime">25:00</div>
+            <div class="pomo-mode" id="pomoMode">Focus</div>
+
+            <div class="pomo-row">
+              <button class="pomo-btn" id="pomoStart">Start</button>
+              <button class="pomo-btn ghost" id="pomoPause">Pause</button>
+              <button class="pomo-btn ghost" id="pomoReset">Reset</button>
+            </div>
+
+            <div class="pomo-row">
+              <button class="pomo-chip active" id="pomoFocus">25 / 5</button>
+              <button class="pomo-chip" id="pomoBreak">Break</button>
+              <button class="pomo-chip" id="pomoLong">Long</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Photo block -->
+        <div class="block">
+          <div class="photo-card">
+            <img
+              src="myphoto.jpg"
+              alt="Photo"
+              onerror="this.style.display='none'; this.parentElement.classList.add('photo-fallback');"
+            />
+            <div class="photo-fallback-text"></div>
+          </div>
+        </div>
+
+        <!-- This week's goals -->
+        <div class="block">
+          <div class="label mint">
+            <span class="emoji">✨</span>
+            <span class="script small">this week’s goals</span>
+          </div>
+
+          <div class="editable-list" id="goalsList" data-list="goals"></div>
+          <button class="tiny-btn" data-add="goals">+ add</button>
+        </div>
+
+        <!-- Looking forward to -->
+        <div class="block">
+          <div class="label sky">
+            <span class="emoji">🌿</span>
+            <span class="script small">things I’m looking forward to</span>
+          </div>
+
+          <div class="editable-list" id="forwardList" data-list="forward"></div>
+          <button class="tiny-btn" data-add="forward">+ add</button>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col right">
+        <!-- Habit tracker -->
+        <div class="block">
+          <div class="label mint wide">
+            <span class="script small">This week ✧☆°</span>
+          </div>
+
+          <h2 class="h2">Habit tracker</h2>
+
+          <!-- Kept for layout consistency (even if empty) -->
+          <div class="db-toolbar">
+            <div></div>
+            <div class="db-new"></div>
+          </div>
+
+          <div class="db-wrap compact-db">
+            <table class="db-table" id="habitTable">
+              <thead>
+                <tr>
+                  <th class="col-name">
+                    <span class="muted">Aa</span>
+                    <span class="th-title">Habits</span>
+                  </th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                  <th class="col-day"><span class="th-check">✓</span></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+
+            <button class="new-page" id="newPageRow" type="button">＋ New page</button>
+            <div class="count" id="habitCount">COUNT 0</div>
+          </div>
+        </div>
+
+        <!-- Quick strips -->
+        <div class="block">
+          <div class="strip pink">
+            🍎 <span class="script striptext" contenteditable="true" data-key="strip_life">life</span>
+          </div>
+          <div class="strip blush">
+            🍋 <span class="script striptext" contenteditable="true" data-key="strip_college">Studies</span>
+          </div>
+          <div class="strip lilac">
+            🫐 <span class="script striptext" contenteditable="true" data-key="strip_socials">socials</span>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="block">
+          <div class="big-note">
+            <div class="paperclip">📎</div>
+            <textarea
+              class="note-area"
+              id="noteArea"
+              data-key="notes"
+              placeholder="Write notes here..."
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
